@@ -166,3 +166,52 @@ a:hover{
 	margin: auto;
 }
 
+
+/* Teaching list: one bullet per term, with a faint rule separating terms. */
+
+#teaching .teaching-entry {
+	padding: 0.2em 0 0.3em 0;
+	border-bottom: 1px dotted #dcdcdc;
+}
+
+#teaching .teaching-entry:last-child {
+	border-bottom: none;
+}
+
+#teaching .term {
+	float: right;
+	margin-left: 1em;
+	color: #777;
+	font-size: 90%;
+}
+
+/* Each course keeps its own bullet, even when several share one term. */
+#teaching .teaching-entry {
+	list-style: none;
+}
+
+#teaching .course {
+	display: block;
+	position: relative;
+}
+
+#teaching .course::before {
+	content: "";
+	position: absolute;
+	left: -1.05em;
+	top: 0.32em;
+	width: 0.4em;
+	height: 0.4em;
+	box-sizing: border-box;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+}
+
+/* Within one term, only the first course is bulleted; the rest hang beneath it. */
+#teaching .course + .course {
+	margin-top: 0.3em;
+}
+
+#teaching .course + .course::before {
+	content: none;
+}
