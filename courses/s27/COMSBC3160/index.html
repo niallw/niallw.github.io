@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Niall L. Williams" />
+<meta name="description" content="COMS BC3160: Computer Graphics — Barnard College, Spring 2027. Syllabus and course schedule." />
+
+<title>Computer Graphics</title>
+
+<style type="text/css">
+
+/* ---------------------------------------------------------------
+   Fontin — served from the site's shared fonts/ directory
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Fontin';
+  src: url('../../../fonts/Fontin-Regular.woff2') format('woff2'),
+       url('../../../fonts/Fontin-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fontin';
+  src: url('../../../fonts/Fontin-Bold.woff2') format('woff2'),
+       url('../../../fonts/Fontin-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fontin';
+  src: url('../../../fonts/Fontin-Italic.woff2') format('woff2'),
+       url('../../../fonts/Fontin-Italic.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+
+*, *:before, *:after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Fontin', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.42857143;
+  color: #333333;
+  background-color: #ffffff;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+  font-weight: normal;
+  line-height: 1.1;
+  color: inherit;
+}
+
+h1, h2, h3 { margin-top: 21px; margin-bottom: 10.5px; }
+h4, h5, h6 { margin-top: 10.5px; margin-bottom: 10.5px; }
+
+h1 { font-size: 34px; }
+h1.title { font-size: 38px; }
+h2 { font-size: 30px; }
+h3 { font-size: 24px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 12px; }
+
+p { margin: 0 0 10.5px; }
+
+a { color: #2780e3; text-decoration: none; }
+a:hover, a:focus { color: #165ba8; text-decoration: underline; }
+
+ul, ol { margin-top: 0; margin-bottom: 10.5px; padding-left: 26px; }
+ul ul, ul ol, ol ul, ol ol { margin-bottom: 0; }
+li { margin-bottom: 4px; }
+
+strong { font-weight: bold; }
+
+code {
+  padding: 2px 4px;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 90%;
+  color: inherit;
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 0;
+}
+
+blockquote {
+  padding: 10.5px 21px;
+  margin: 0 0 21px;
+  font-size: 18.75px;
+  border-left: 5px solid #e6e6e6;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+img { max-width: 100%; height: auto; vertical-align: middle; border: 0; }
+
+hr {
+  margin-top: 21px;
+  margin-bottom: 21px;
+  border: 0;
+  border-top: 1px solid #eeeeee;
+}
+
+/* ---------------------------------------------------------------
+   Layout: fixed table of contents + main content
+   --------------------------------------------------------------- */
+
+.main-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.row { display: flex; flex-wrap: wrap; margin-left: -15px; margin-right: -15px; }
+
+.col-toc { width: 25%; padding-left: 15px; padding-right: 15px; }
+.toc-content { width: 75%; padding-left: 15px; padding-right: 15px; padding-bottom: 60px; }
+
+.tocify {
+  position: sticky;
+  top: 21px;
+  max-height: calc(100vh - 42px);
+  overflow: auto;
+  margin-top: 21px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.tocify ul, .tocify li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  line-height: 30px;
+}
+
+.tocify-subheader { display: none; }
+.tocify-subheader li { font-size: 12px; }
+.tocify-header.active > .tocify-subheader,
+.tocify-header.open > .tocify-subheader { display: block; }
+
+.tocify li a {
+  display: block;
+  padding: 5px 10px 5px 15px;
+  color: #2780e3;
+  text-decoration: none;
+}
+
+.tocify-subheader li a { padding-left: 27px; }
+
+.tocify li a:hover { background-color: #f5f5f5; text-decoration: none; }
+
+.tocify li.active > a {
+  background-color: #2780e3;
+  color: #ffffff;
+}
+
+.tocify-title {
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #999;
+  border-bottom: 1px solid #eee;
+  list-style: none;
+  /* The TOC only collapses on narrow screens; see the media query below. */
+  pointer-events: none;
+}
+
+.tocify-title::-webkit-details-marker { display: none; }
+
+/* ---------------------------------------------------------------
+   Header block
+   --------------------------------------------------------------- */
+
+#header { margin-top: 21px; }
+
+#header .title { margin-bottom: 4px; }
+
+h4.subtitle, h4.author, h4.date {
+  font-weight: normal;
+  color: #666;
+  margin: 0 0 4px;
+}
+
+h4.subtitle { font-size: 21px; color: #333; }
+
+#header + .logistics { margin-top: 21px; }
+
+.figure { margin: 21px 0; }
+.figure img { border: 1px solid #eee; }
+.caption {
+  font-size: 13px;
+  color: #777;
+  margin-top: 7px;
+}
+
+/* ---------------------------------------------------------------
+   Tables
+   --------------------------------------------------------------- */
+
+table {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 21px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+table > thead > tr > th {
+  text-align: left;
+  padding: 8px;
+  line-height: 1.42857143;
+  vertical-align: bottom;
+  border-bottom: 2px solid #dddddd;
+  font-weight: bold;
+}
+
+table > tbody > tr > td {
+  padding: 8px;
+  line-height: 1.42857143;
+  vertical-align: top;
+  border-top: 1px solid #dddddd;
+}
+
+table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
+
+.table-wrap { overflow-x: auto; }
+
+#schedule-table td:first-child { white-space: nowrap; }
+#schedule-table .no-class { color: #999; }
+
+/* ---------------------------------------------------------------
+   Small screens: TOC stacks above the content
+   --------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .col-toc, .toc-content { width: 100%; }
+  .tocify {
+    position: static;
+    max-height: none;
+  }
+  .tocify-subheader { display: block; }
+  .tocify li.active > a { background-color: transparent; color: #2780e3; }
+  .tocify-title { pointer-events: auto; cursor: pointer; }
+  .tocify-title::after { content: " \25BE"; }
+  .tocify:not([open]) .tocify-title { border-bottom: 0; }
+  .tocify:not([open]) .tocify-title::after { content: " \25B8"; }
+  h1.title { font-size: 30px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  body { font-size: 17px; }
+}
+
+@media print {
+  .col-toc { display: none; }
+  .toc-content { width: 100%; }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+<div class="row">
+
+<div class="col-toc">
+<details id="TOC" class="tocify" open>
+  <summary class="tocify-title">Contents</summary>
+  <ul id="toc-list"></ul>
+</details>
+</div>
+
+<div class="toc-content">
+
+
+<div id="header">
+<h1 class="title toc-ignore">Computer Graphics</h1>
+<h4 class="subtitle">COMS BC3160 &middot; Barnard College</h4>
+<h4 class="author">Niall L. Williams</h4>
+<h4 class="date">Spring 2027</h4>
+</div>
+
+<div class="logistics">
+  <p>
+    Professor: Dr. Niall L. Williams<br />
+    Office: Milbank 226B<br />
+    Email: <a href="mailto:nlw@barnard.edu">nlw@barnard.edu</a><br />
+    Office hours:
+  </p>
+
+  <ul>
+    <li>TBD</li>
+    <li>Or by <a href="https://calendly.com/nlw-barnard/30min">appointment</a></li>
+  </ul>
+
+  <p>
+    Class times: Mon, Wed TBD<br />
+    Class location: TBD
+  </p>
+</div>
+
+<p>Welcome to COMS BC3160: Computer Graphics. TBD.</p>
+
+<div id="schedule" class="section level1">
+<h1>Schedule</h1>
+<p>Note that the schedule is subject to change &ndash; depending on the class&rsquo; learning pace and interests, topics may be added, removed, or rearranged.</p>
+<div class="table-wrap">
+<table id="schedule-table">
+<colgroup>
+<col width="14%" />
+<col width="12%" />
+<col width="30%" />
+<col width="22%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Date</th>
+<th>Topic</th>
+<th>Event</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 1 (Wed)</td>
+<td>Jan 20, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 2 (Mon)</td>
+<td>Jan 25, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 2 (Wed)</td>
+<td>Jan 27, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 3 (Mon)</td>
+<td>Feb 1, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 3 (Wed)</td>
+<td>Feb 3, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 4 (Mon)</td>
+<td>Feb 8, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 4 (Wed)</td>
+<td>Feb 10, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 5 (Mon)</td>
+<td>Feb 15, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 5 (Wed)</td>
+<td>Feb 17, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 6 (Mon)</td>
+<td>Feb 22, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 6 (Wed)</td>
+<td>Feb 24, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 7 (Mon)</td>
+<td>March 1, 2027</td>
+<td>TBD</td>
+<td><span class="no-class">Professor away (conference travel)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 7 (Wed)</td>
+<td>March 3, 2027</td>
+<td>TBD</td>
+<td><span class="no-class">Professor away (conference travel)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 8 (Mon)</td>
+<td>March 8, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 8 (Wed)</td>
+<td>March 10, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 9 (Mon)</td>
+<td>March 15, 2027</td>
+<td class="no-class">No class</td>
+<td>Spring break</td>
+<td></td>
+</tr>
+<tr>
+<td>Week 9 (Wed)</td>
+<td>March 17, 2027</td>
+<td class="no-class">No class</td>
+<td>Spring break</td>
+<td></td>
+</tr>
+<tr>
+<td>Week 10 (Mon)</td>
+<td>March 22, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 10 (Wed)</td>
+<td>March 24, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 11 (Mon)</td>
+<td>March 29, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 11 (Wed)</td>
+<td>March 31, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 12 (Mon)</td>
+<td>April 5, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 12 (Wed)</td>
+<td>April 7, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 13 (Mon)</td>
+<td>April 12, 2027</td>
+<td>TBD</td>
+<td><span class="no-class">Professor away (conference travel)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 13 (Wed)</td>
+<td>April 14, 2027</td>
+<td>TBD</td>
+<td><span class="no-class">Professor away (conference travel)</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 14 (Mon)</td>
+<td>April 19, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 14 (Wed)</td>
+<td>April 21, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 15 (Mon)</td>
+<td>April 26, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 15 (Wed)</td>
+<td>April 28, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week 16 (Mon)</td>
+<td>May 3, 2027</td>
+<td>TBD</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div><!-- /.toc-content -->
+</div><!-- /.row -->
+</div><!-- /.main-container -->
+
+<script>
+(function () {
+  var toc = document.getElementById('TOC');
+  var content = document.querySelector('.toc-content');
+  var tocList = document.getElementById('toc-list');
+  var headings = content.querySelectorAll('h1:not(.toc-ignore), h2');
+  var entries = [];
+  var currentSubList = null;
+
+  headings.forEach(function (h) {
+    if (!h.id) {
+      var container = h.closest('.section');
+      if (container && container.id) { h.id = container.id; }
+    }
+    if (!h.id) { return; }
+
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+
+    if (h.tagName === 'H1') {
+      li.className = 'tocify-item tocify-header';
+      currentSubList = document.createElement('ul');
+      currentSubList.className = 'tocify-subheader';
+      li.appendChild(currentSubList);
+      tocList.appendChild(li);
+    } else if (currentSubList) {
+      li.className = 'tocify-item';
+      currentSubList.appendChild(li);
+    } else {
+      return;
+    }
+
+    entries.push({ heading: h, li: li, level: h.tagName });
+  });
+
+  // Smooth scrolling for in-page links.
+  tocList.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) { return; }
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) { return; }
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+
+  // Highlight the section currently in view, and reveal its subsections.
+  function refresh() {
+    var active = null;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].heading.getBoundingClientRect().top <= 80) {
+        active = entries[i];
+      } else {
+        break;
+      }
+    }
+    if (!active && entries.length) { active = entries[0]; }
+
+    entries.forEach(function (entry) {
+      var isActive = entry === active;
+      var isAncestor = !isActive && active && entry.level === 'H1' &&
+        entry.li.contains(active.li);
+      entry.li.classList.toggle('active', isActive);
+      entry.li.classList.toggle('open', !!isAncestor);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () { refresh(); ticking = false; });
+  }, { passive: true });
+
+  window.addEventListener('resize', refresh, { passive: true });
+  refresh();
+
+  // Start collapsed on narrow screens so the TOC does not bury the content.
+  var narrow = window.matchMedia('(max-width: 900px)');
+  if (narrow.matches) { toc.open = false; }
+  narrow.addEventListener('change', function (e) { toc.open = !e.matches; });
+})();
+</script>
+
+</body>
+</html>
