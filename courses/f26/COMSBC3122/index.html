@@ -247,8 +247,25 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 
 .table-wrap { overflow-x: auto; }
 
-#schedule-table td:first-child { white-space: nowrap; }
+#schedule-table td:first-child,
+#schedule-table td:nth-child(2),
+#schedule-table td:nth-child(3) { white-space: nowrap; }
 #schedule-table .no-class { color: #999; }
+
+/* Schedule: shade by week, so all of a week's meetings read as one block.
+   Meetings inside a week are parted by a hairline, weeks by a solid rule. */
+#schedule-table > tbody > tr { background-color: transparent; }
+#schedule-table > tbody:nth-of-type(odd) > tr { background-color: #f9f9f9; }
+#schedule-table > tbody > tr + tr > td { border-top: 1px dotted #dcdcdc; }
+
+/* Lecture numbers are generated, so they renumber themselves when rows
+   are added or removed. Rows marked .no-meeting are skipped in the count. */
+#schedule-table { counter-reset: lecture; }
+#schedule-table > tbody > tr { counter-increment: lecture; }
+#schedule-table > tbody > tr.no-meeting { counter-increment: none; }
+#schedule-table td.lec-num { color: #777; text-align: right; padding-right: 12px; }
+#schedule-table > tbody > tr > td.lec-num::before { content: counter(lecture); }
+#schedule-table > tbody > tr.no-meeting > td.lec-num::before { content: ""; }
 
 /* ---------------------------------------------------------------
    Small screens: TOC stacks above the content
@@ -360,14 +377,16 @@ between quantitative evidence and visual encoding choices.</li>
 <div class="table-wrap">
 <table id="schedule-table">
 <colgroup>
+<col width="5%" />
+<col width="13%" />
 <col width="14%" />
-<col width="12%" />
-<col width="30%" />
-<col width="22%" />
+<col width="25%" />
+<col width="21%" />
 <col width="22%" />
 </colgroup>
 <thead>
 <tr>
+<th></th>
 <th>Week</th>
 <th>Date</th>
 <th>Topic</th>
@@ -377,13 +396,17 @@ between quantitative evidence and visual encoding choices.</li>
 </thead>
 <tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 1 (Wed)</td>
 <td>Sep 9, 2026</td>
 <td>Class overview</td>
 <td>Intake survey released</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 2 (Mon)</td>
 <td>Sep 14, 2026</td>
 <td>Data types, visualization techniques</td>
@@ -391,13 +414,17 @@ between quantitative evidence and visual encoding choices.</li>
 <td>Munzner 2015, Chapter 2</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 2 (Wed)</td>
 <td>Sep 16, 2026</td>
 <td>Introduction to programming tools</td>
 <td>Intake survey due</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 3 (Mon)</td>
 <td>Sep 21, 2026</td>
 <td>The human visual system</td>
@@ -405,6 +432,7 @@ between quantitative evidence and visual encoding choices.</li>
 <td>Ware 2020, pp. 31&ndash;62</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 3 (Wed)</td>
 <td>Sep 23, 2026</td>
 <td>Visual encoding of data</td>
@@ -412,7 +440,10 @@ between quantitative evidence and visual encoding choices.</li>
 <td><a href="https://medium.com/@kennelliott/39-studies-about-human-perception-in-30-minutes-4728f9e31a73">39
 studies about human perception in 30 minutes</a></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 4 (Mon)</td>
 <td>Sep 28, 2026</td>
 <td>Spatial data</td>
@@ -420,20 +451,25 @@ studies about human perception in 30 minutes</a></td>
 <td>Munzner 2015, Chapter 8</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 4 (Wed)</td>
 <td>Sep 30, 2026</td>
 <td>Lab: Spatial data</td>
 <td></td>
 <td></td>
 </tr>
-<tr>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 4 (Fri)</td>
 <td>Oct 2, 2026</td>
 <td>---</td>
 <td>Assignment 1 due<br>Assignment 2 released</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 5 (Mon)</td>
 <td>Oct 5, 2026</td>
 <td>Storytelling, ethics, and misinformation</td>
@@ -441,13 +477,17 @@ studies about human perception in 30 minutes</a></td>
 <td>Ware 2020, Chapter 9</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 5 (Wed)</td>
 <td>Oct 7, 2026</td>
 <td>Lab: Storytelling, ethics, and misinformation</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 6 (Mon)</td>
 <td>Oct 12, 2026</td>
 <td>Temporal data</td>
@@ -455,13 +495,17 @@ studies about human perception in 30 minutes</a></td>
 <td>Ware 2020, pp. 183&ndash;203</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 6 (Wed)</td>
 <td>Oct 14, 2026</td>
 <td>Final Project Consultations</td>
 <td>Assignment 2 due</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 7 (Mon)</td>
 <td>Oct 19, 2026</td>
 <td>Midterm review/Q&A session</td>
@@ -469,13 +513,17 @@ studies about human perception in 30 minutes</a></td>
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 7 (Wed)</td>
 <td>Oct 21, 2026</td>
 <td><strong>Midterm</strong></td>
 <td>Assignment 3 released</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 8 (Mon)</td>
 <td>Oct 26, 2026</td>
 <td>Network data</td>
@@ -483,13 +531,17 @@ studies about human perception in 30 minutes</a></td>
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 8 (Wed)</td>
 <td>Oct 28, 2026</td>
 <td>Final Project: Proposals</td>
 <td>Project proposals due</td>
 <td></td>
 </tr>
-<tr>
+</tbody>
+<tbody>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 9 (Mon)</td>
 <td>Nov 2, 2026</td>
 <td class="no-class">No class</td>
@@ -497,13 +549,17 @@ studies about human perception in 30 minutes</a></td>
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 9 (Wed)</td>
 <td>Nov 4, 2026</td>
 <td>Catch-up day / Project working session</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 10 (Mon)</td>
 <td>Nov 9, 2026</td>
 <td>Animation &amp; interaction</td>
@@ -511,13 +567,17 @@ studies about human perception in 30 minutes</a></td>
 <td>Ware 2020, Chapter 10</td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 10 (Wed)</td>
 <td>Nov 11, 2026</td>
 <td>Lab: Animation &amp; interaction</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 11 (Mon)</td>
 <td>Nov 16, 2026</td>
 <td>Uncertainty visualization</td>
@@ -526,27 +586,35 @@ studies about human perception in 30 minutes</a></td>
 Kay, Hullman (2022). Uncertainty Visualization.</a></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 11 (Wed)</td>
 <td>Nov 18, 2026</td>
 <td>Infographics</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 12 (Mon)</td>
 <td>Nov 23, 2026</td>
 <td>Final Project: Work session + progress check</td>
 <td>Assignment 4 due</td>
 <td></td>
 </tr>
-<tr>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 12 (Wed)</td>
 <td>Nov 25, 2026</td>
 <td class="no-class">No class</td>
 <td>&#127831;Thanksgiving break &#127831;</td>
 <td></td>
 </tr>
-<tr>
+</tbody>
+<tbody>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 13 (Mon)</td>
 <td>Nov 30, 2026</td>
 <td style="color: #c0392b; font-weight: bold;">Class canceled: independent activity (see CourseWorks)</td>
@@ -554,13 +622,17 @@ Kay, Hullman (2022). Uncertainty Visualization.</a></td>
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 13 (Wed)</td>
 <td>Dec 2, 2026</td>
 <td>AI + visualization</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 14 (Mon)</td>
 <td>Dec 7, 2026</td>
 <td>Journalism, public opinion, and social media</td>
@@ -568,13 +640,17 @@ Kay, Hullman (2022). Uncertainty Visualization.</a></td>
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 14 (Wed)</td>
 <td>Dec 9, 2026</td>
 <td>Final Project: Work session</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 15 (Mon)</td>
 <td>Dec 14, 2026</td>
 <td>Final Project Presentations</td>

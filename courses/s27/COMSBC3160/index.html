@@ -247,8 +247,25 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 
 .table-wrap { overflow-x: auto; }
 
-#schedule-table td:first-child { white-space: nowrap; }
+#schedule-table td:first-child,
+#schedule-table td:nth-child(2),
+#schedule-table td:nth-child(3) { white-space: nowrap; }
 #schedule-table .no-class { color: #999; }
+
+/* Schedule: shade by week, so all of a week's meetings read as one block.
+   Meetings inside a week are parted by a hairline, weeks by a solid rule. */
+#schedule-table > tbody > tr { background-color: transparent; }
+#schedule-table > tbody:nth-of-type(odd) > tr { background-color: #f9f9f9; }
+#schedule-table > tbody > tr + tr > td { border-top: 1px dotted #dcdcdc; }
+
+/* Lecture numbers are generated, so they renumber themselves when rows
+   are added or removed. Rows marked .no-meeting are skipped in the count. */
+#schedule-table { counter-reset: lecture; }
+#schedule-table > tbody > tr { counter-increment: lecture; }
+#schedule-table > tbody > tr.no-meeting { counter-increment: none; }
+#schedule-table td.lec-num { color: #777; text-align: right; padding-right: 12px; }
+#schedule-table > tbody > tr > td.lec-num::before { content: counter(lecture); }
+#schedule-table > tbody > tr.no-meeting > td.lec-num::before { content: ""; }
 
 /* ---------------------------------------------------------------
    Small screens: TOC stacks above the content
@@ -344,14 +361,16 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <div class="table-wrap">
 <table id="schedule-table">
 <colgroup>
+<col width="5%" />
+<col width="13%" />
 <col width="14%" />
-<col width="12%" />
-<col width="30%" />
-<col width="22%" />
+<col width="25%" />
+<col width="21%" />
 <col width="22%" />
 </colgroup>
 <thead>
 <tr>
+<th></th>
 <th>Week</th>
 <th>Date</th>
 <th>Topic</th>
@@ -361,13 +380,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 </thead>
 <tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 1 (Wed)</td>
 <td>Jan 20, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 2 (Mon)</td>
 <td>Jan 25, 2027</td>
 <td>TBD</td>
@@ -375,13 +398,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 2 (Wed)</td>
 <td>Jan 27, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 3 (Mon)</td>
 <td>Feb 1, 2027</td>
 <td>TBD</td>
@@ -389,13 +416,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 3 (Wed)</td>
 <td>Feb 3, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 4 (Mon)</td>
 <td>Feb 8, 2027</td>
 <td>TBD</td>
@@ -403,13 +434,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 4 (Wed)</td>
 <td>Feb 10, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 5 (Mon)</td>
 <td>Feb 15, 2027</td>
 <td>TBD</td>
@@ -417,13 +452,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 5 (Wed)</td>
 <td>Feb 17, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 6 (Mon)</td>
 <td>Feb 22, 2027</td>
 <td>TBD</td>
@@ -431,13 +470,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 6 (Wed)</td>
 <td>Feb 24, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 7 (Mon)</td>
 <td>March 1, 2027</td>
 <td>TBD</td>
@@ -445,13 +488,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 7 (Wed)</td>
 <td>March 3, 2027</td>
 <td>TBD</td>
 <td><span class="no-class">Professor away (conference travel)</span></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 8 (Mon)</td>
 <td>March 8, 2027</td>
 <td>TBD</td>
@@ -459,27 +506,35 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 8 (Wed)</td>
 <td>March 10, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
-<tr>
+</tbody>
+<tbody>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 9 (Mon)</td>
 <td>March 15, 2027</td>
 <td class="no-class">No class</td>
 <td>Spring break</td>
 <td></td>
 </tr>
-<tr>
+<tr class="no-meeting">
+<td class="lec-num"></td>
 <td>Week 9 (Wed)</td>
 <td>March 17, 2027</td>
 <td class="no-class">No class</td>
 <td>Spring break</td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 10 (Mon)</td>
 <td>March 22, 2027</td>
 <td>TBD</td>
@@ -487,13 +542,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 10 (Wed)</td>
 <td>March 24, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 11 (Mon)</td>
 <td>March 29, 2027</td>
 <td>TBD</td>
@@ -501,13 +560,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 11 (Wed)</td>
 <td>March 31, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 12 (Mon)</td>
 <td>April 5, 2027</td>
 <td>TBD</td>
@@ -515,13 +578,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 12 (Wed)</td>
 <td>April 7, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 13 (Mon)</td>
 <td>April 12, 2027</td>
 <td>TBD</td>
@@ -529,13 +596,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 13 (Wed)</td>
 <td>April 14, 2027</td>
 <td>TBD</td>
 <td><span class="no-class">Professor away (conference travel)</span></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 14 (Mon)</td>
 <td>April 19, 2027</td>
 <td>TBD</td>
@@ -543,13 +614,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 14 (Wed)</td>
 <td>April 21, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 15 (Mon)</td>
 <td>April 26, 2027</td>
 <td>TBD</td>
@@ -557,13 +632,17 @@ table > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
 <td></td>
 </tr>
 <tr>
+<td class="lec-num"></td>
 <td>Week 15 (Wed)</td>
 <td>April 28, 2027</td>
 <td>TBD</td>
 <td></td>
 <td></td>
 </tr>
+</tbody>
+<tbody>
 <tr>
+<td class="lec-num"></td>
 <td>Week 16 (Mon)</td>
 <td>May 3, 2027</td>
 <td>TBD</td>
